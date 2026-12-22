@@ -1,0 +1,340 @@
+# PolyGen Provider Registry
+# Adding a new provider requires ONLY:
+#   1. Creating one adapter file in backend/providers/<id>.py
+#   2. Adding one entry below.
+
+providers:
+  - id: groq
+    name: Groq
+    group: Free tier
+    env_key: GROQ_API_KEY
+    adapter: groq.GroqAdapter
+    base_url: https://api.groq.com/openai/v1
+    dynamic_models: true
+    tasks: [chat, qa, translation, code, summarise, stt, image_understanding, video_summarise]
+    default_models:
+      - id: llama-3.3-70b-versatile
+        tasks: [chat, qa, translation, code, summarise]
+        cost_per_1m_in: 0.59
+        cost_per_1m_out: 0.79
+        speed_score: 98
+      - id: llama-3.1-8b-instant
+        tasks: [chat, qa, translation, code, summarise]
+        cost_per_1m_in: 0.05
+        cost_per_1m_out: 0.08
+        speed_score: 100
+      - id: meta-llama/llama-4-scout-17b-16e-instruct
+        tasks: [chat, qa, translation, code, summarise, image_understanding, video_summarise]
+        cost_per_1m_in: 0.11
+        cost_per_1m_out: 0.34
+        speed_score: 96
+      - id: whisper-large-v3-turbo
+        tasks: [stt]
+        cost_per_unit: 0.04
+        unit_type: minutes
+        speed_score: 99
+
+  - id: openai
+    name: OpenAI
+    group: Proprietary
+    env_key: OPENAI_API_KEY
+    adapter: openai.OpenAIAdapter
+    base_url: https://api.openai.com/v1
+    dynamic_models: true
+    tasks: [chat, qa, translation, code, summarise, stt, tts, image_understanding, image_generation, video_summarise]
+    default_models:
+      - id: gpt-4o-mini
+        tasks: [chat, qa, translation, code, summarise, image_understanding, video_summarise]
+        cost_per_1m_in: 0.15
+        cost_per_1m_out: 0.60
+        speed_score: 88
+      - id: gpt-4o
+        tasks: [chat, qa, translation, code, summarise, image_understanding, video_summarise]
+        cost_per_1m_in: 2.50
+        cost_per_1m_out: 10.00
+        speed_score: 80
+      - id: whisper-1
+        tasks: [stt]
+        cost_per_unit: 0.006
+        unit_type: minutes
+        speed_score: 85
+      - id: gpt-4o-mini-tts
+        tasks: [tts]
+        cost_per_unit: 0.015
+        unit_type: 1k_chars
+        speed_score: 85
+      - id: gpt-image-1
+        tasks: [image_generation]
+        cost_per_unit: 0.04
+        unit_type: images
+        speed_score: 70
+
+  - id: anthropic
+    name: Anthropic
+    group: Proprietary
+    env_key: ANTHROPIC_API_KEY
+    adapter: anthropic.AnthropicAdapter
+    base_url: https://api.anthropic.com/v1
+    dynamic_models: true
+    tasks: [chat, qa, translation, code, summarise, image_understanding, video_summarise]
+    default_models:
+      - id: claude-3-5-haiku-latest
+        tasks: [chat, qa, translation, code, summarise, image_understanding, video_summarise]
+        cost_per_1m_in: 0.80
+        cost_per_1m_out: 4.00
+        speed_score: 87
+      - id: claude-3-7-sonnet-latest
+        tasks: [chat, qa, translation, code, summarise, image_understanding, video_summarise]
+        cost_per_1m_in: 3.00
+        cost_per_1m_out: 15.00
+        speed_score: 78
+
+  - id: gemini
+    name: Google Gemini
+    group: Proprietary
+    env_key: GEMINI_API_KEY
+    adapter: gemini.GeminiAdapter
+    base_url: https://generativelanguage.googleapis.com
+    dynamic_models: true
+    tasks: [chat, qa, translation, code, summarise, stt, tts, image_understanding, image_generation, video_generation, video_summarise]
+    default_models:
+      - id: gemini-3.5-flash-lite
+        tasks: [chat, qa, translation, code, summarise, image_understanding, video_summarise]
+        cost_per_1m_in: 0.08
+        cost_per_1m_out: 0.30
+        speed_score: 97
+      - id: gemini-3.1-flash-lite
+        tasks: [chat, qa, translation, code, summarise, image_understanding, video_summarise]
+        cost_per_1m_in: 0.07
+        cost_per_1m_out: 0.25
+        speed_score: 95
+      - id: gemini-4-hydrogen
+        tasks: [chat, qa, translation, code, summarise, image_understanding, video_summarise]
+        cost_per_1m_in: 0.30
+        cost_per_1m_out: 1.20
+        speed_score: 88
+      - id: gemini-4-neon
+        tasks: [chat, qa, translation, code, summarise, image_understanding, video_summarise]
+        cost_per_1m_in: 1.25
+        cost_per_1m_out: 5.00
+        speed_score: 82
+      - id: gemini-transcribe-1
+        tasks: [stt]
+        cost_per_unit: 0.01
+        unit_type: minutes
+        speed_score: 90
+      - id: gemini-3.8-flash-lite-tts
+        tasks: [tts]
+        cost_per_unit: 0.01
+        unit_type: 1k_chars
+        speed_score: 91
+      - id: gemini-nano-banana-2.1
+        tasks: [image_generation]
+        cost_per_unit: 0.03
+        unit_type: images
+        speed_score: 82
+      - id: gemini-omni-1.2-flash
+        tasks: [video_generation]
+        cost_per_unit: 0.25
+        unit_type: videos
+        speed_score: 65
+
+  - id: xai
+    name: xAI
+    group: Proprietary
+    env_key: XAI_API_KEY
+    adapter: xai.XAIAdapter
+    base_url: https://api.x.ai/v1
+    dynamic_models: true
+    tasks: [chat, qa, translation, code, summarise, image_understanding, image_generation]
+    default_models:
+      - id: grok-3-mini
+        tasks: [chat, qa, translation, code, summarise]
+        cost_per_1m_in: 0.30
+        cost_per_1m_out: 0.50
+        speed_score: 88
+      - id: grok-2-vision-1212
+        tasks: [image_understanding]
+        cost_per_1m_in: 2.00
+        cost_per_1m_out: 10.00
+        speed_score: 80
+      - id: grok-2-image-1212
+        tasks: [image_generation]
+        cost_per_unit: 0.07
+        unit_type: images
+        speed_score: 75
+
+  - id: mistral
+    name: Mistral
+    group: Proprietary
+    env_key: MISTRAL_API_KEY
+    adapter: mistral.MistralAdapter
+    base_url: https://api.mistral.ai/v1
+    dynamic_models: true
+    tasks: [chat, qa, translation, code, summarise, image_understanding]
+    default_models:
+      - id: mistral-small-latest
+        tasks: [chat, qa, translation, code, summarise]
+        cost_per_1m_in: 0.10
+        cost_per_1m_out: 0.30
+        speed_score: 89
+      - id: mistral-large-latest
+        tasks: [chat, qa, translation, code, summarise]
+        cost_per_1m_in: 2.00
+        cost_per_1m_out: 6.00
+        speed_score: 79
+      - id: pixtral-12b-2409
+        tasks: [image_understanding]
+        cost_per_1m_in: 0.15
+        cost_per_1m_out: 0.15
+        speed_score: 84
+
+  - id: cohere
+    name: Cohere
+    group: Proprietary
+    env_key: COHERE_API_KEY
+    adapter: cohere.CohereAdapter
+    base_url: https://api.cohere.com/v2
+    dynamic_models: true
+    tasks: [chat, qa, translation, code, summarise]
+    default_models:
+      - id: command-a-03-2025
+        tasks: [chat, qa, translation, code, summarise]
+        cost_per_1m_in: 2.50
+        cost_per_1m_out: 10.00
+        speed_score: 82
+      - id: command-r7b-12-2024
+        tasks: [chat, qa, translation, code, summarise]
+        cost_per_1m_in: 0.0375
+        cost_per_1m_out: 0.15
+        speed_score: 91
+
+  - id: deepseek
+    name: DeepSeek
+    group: Proprietary
+    env_key: DEEPSEEK_API_KEY
+    adapter: deepseek.DeepSeekAdapter
+    base_url: https://api.deepseek.com/v1
+    dynamic_models: true
+    tasks: [chat, qa, translation, code, summarise]
+    default_models:
+      - id: deepseek-chat
+        tasks: [chat, qa, translation, code, summarise]
+        cost_per_1m_in: 0.27
+        cost_per_1m_out: 1.10
+        speed_score: 83
+      - id: deepseek-reasoner
+        tasks: [chat, qa, translation, code, summarise]
+        cost_per_1m_in: 0.55
+        cost_per_1m_out: 2.19
+        speed_score: 72
+
+  - id: openrouter
+    name: OpenRouter
+    group: Aggregators and media specialists
+    env_key: OPENROUTER_API_KEY
+    adapter: openrouter.OpenRouterAdapter
+    base_url: https://openrouter.ai/api/v1
+    dynamic_models: true
+    tasks: [chat, qa, translation, code, summarise, image_understanding]
+    default_models:
+      - id: meta-llama/llama-3.3-70b-instruct:free
+        tasks: [chat, qa, translation, code, summarise]
+        cost_per_1m_in: 0.0
+        cost_per_1m_out: 0.0
+        speed_score: 86
+      - id: google/gemini-2.0-flash-exp:free
+        tasks: [chat, qa, translation, code, summarise, image_understanding]
+        cost_per_1m_in: 0.0
+        cost_per_1m_out: 0.0
+        speed_score: 88
+      - id: anthropic/claude-3.5-haiku
+        tasks: [chat, qa, translation, code, summarise, image_understanding]
+        cost_per_1m_in: 0.80
+        cost_per_1m_out: 4.00
+        speed_score: 84
+
+  - id: huggingface
+    name: Hugging Face
+    group: Aggregators and media specialists
+    env_key: HUGGINGFACE_API_KEY
+    adapter: huggingface.HuggingFaceAdapter
+    base_url: https://router.huggingface.co/hf-inference/models
+    dynamic_models: true
+    tasks: [chat, qa, translation, code, summarise, stt, tts, image_generation, video_generation]
+    default_models:
+      - id: meta-llama/Llama-3.3-70B-Instruct
+        tasks: [chat, qa, translation, code, summarise]
+        cost_per_1m_in: 0.10
+        cost_per_1m_out: 0.10
+        speed_score: 78
+      - id: openai/whisper-large-v3-turbo
+        tasks: [stt]
+        cost_per_unit: 0.01
+        unit_type: minutes
+        speed_score: 82
+      - id: facebook/mms-tts-eng
+        tasks: [tts]
+        cost_per_unit: 0.005
+        unit_type: 1k_chars
+        speed_score: 80
+      - id: black-forest-labs/FLUX.1-schnell
+        tasks: [image_generation]
+        cost_per_unit: 0.015
+        unit_type: images
+        speed_score: 77
+      - id: Wan-AI/Wan2.1-T2V-14B
+        tasks: [video_generation]
+        cost_per_unit: 0.15
+        unit_type: videos
+        speed_score: 55
+
+  - id: elevenlabs
+    name: ElevenLabs
+    group: Aggregators and media specialists
+    env_key: ELEVENLABS_API_KEY
+    adapter: elevenlabs.ElevenLabsAdapter
+    base_url: https://api.elevenlabs.io/v1
+    dynamic_models: true
+    tasks: [tts, stt]
+    default_models:
+      - id: eleven_multilingual_v2
+        tasks: [tts]
+        cost_per_unit: 0.18
+        unit_type: 1k_chars
+        speed_score: 90
+      - id: eleven_flash_v2_5
+        tasks: [tts]
+        cost_per_unit: 0.09
+        unit_type: 1k_chars
+        speed_score: 97
+      - id: scribe_v1
+        tasks: [stt]
+        cost_per_unit: 0.01
+        unit_type: minutes
+        speed_score: 92
+
+  - id: runway
+    name: Runway
+    group: Aggregators and media specialists
+    env_key: RUNWAY_API_KEY
+    adapter: runway.RunwayAdapter
+    base_url: https://api.dev.runwayml.com/v1
+    dynamic_models: false
+    tasks: [video_generation, image_generation]
+    default_models:
+      - id: gen4_turbo
+        tasks: [video_generation]
+        cost_per_unit: 0.25
+        unit_type: videos
+        speed_score: 72
+      - id: gen3a_turbo
+        tasks: [video_generation]
+        cost_per_unit: 0.25
+        unit_type: videos
+        speed_score: 70
+      - id: gen4_image
+        tasks: [image_generation]
+        cost_per_unit: 0.05
+        unit_type: images
+        speed_score: 80
